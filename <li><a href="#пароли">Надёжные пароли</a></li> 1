@@ -1,39 +1,262 @@
-<section id="пароли">
-  <div class="container">
-    <div class="section-intro">
-      <h2>Как создавать надёжные пароли</h2>
-      <p>Хороший пароль сложно угадать, а для каждого аккаунта он должен быть отдельным.</p>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Простые советы о создании и защите надёжных паролей.">
+  <title>Надёжные пароли — безопасность в интернете</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #141c31;
+      --text: #f2f5ff;
+      --muted: #b6c0d8;
+      --accent: #72e3c0;
+      --line: #28344f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.15rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a:not(.logo) {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 76px 0 58px;
+      text-align: center;
+    }
+
+    .tag {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .8rem;
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 14px auto;
+      font-size: clamp(2.2rem, 6vw, 4.3rem);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    section { padding: 48px 0; }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+    }
+
+    .intro {
+      max-width: 680px;
+      margin-bottom: 26px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .icon { font-size: 1.8rem; }
+
+    .card h3 { margin: 10px 0 8px; }
+
+    .card p, .muted { color: var(--muted); }
+
+    .example {
+      margin-top: 24px;
+      padding: 22px;
+      border: 1px solid #356a60;
+      border-radius: 16px;
+      background: #10251f;
+    }
+
+    .example strong { color: var(--accent); }
+
+    .example p { margin-bottom: 0; }
+
+    .warning {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-left: 4px solid #f5c96a;
+      border-radius: 8px;
+      background: #282315;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      nav { align-items: flex-start; }
+      nav ul { gap: 12px; }
+      .hero { padding-top: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Основная навигация">
+        <a class="logo" href="#">Киберщит</a>
+        <ul>
+          <li><a href="#советы">Советы</a></li>
+          <li><a href="#пример">Пример</a></li>
+          <li><a href="#защита">Дополнительная защита</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <div class="grid">
-      <article class="card">
-        <div class="icon" aria-hidden="true">🔐 </div>
-        <h3>Используй длинные пароли</h3>
-        <p>Выбирай пароль длиной не менее 12–16 символов. Можно составить его из нескольких случайных слов.</p>
-      </article>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="tag">Безопасность в интернете</div>
+        <h1>Создавай надёжные пароли</h1>
+        <p>Длинный и уникальный пароль помогает защитить аккаунты и личные данные от посторонних.</p>
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">🚫 </div>
-        <h3>Не повторяй пароли</h3>
-        <p>Создавай отдельный пароль для каждого аккаунта. Если один сервис взломают, остальные останутся защищены.</p>
-      </article>
+    <section id="советы">
+      <div class="container">
+        <h2>Как придумать хороший пароль</h2>
+<p class="intro">Главное — чтобы пароль было трудно угадать и чтобы он не повторялся на других сайтах.</p>
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">🎲 </div>
-        <h3>Избегай очевидных вариантов</h3>
-        <p>Не используй имя, дату рождения, слово «password» и простые последовательности вроде 123456.</p>
-      </article>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">📏</div>
+            <h3>Сделай его длинным</h3>
+            <p>Используй не менее 12 символов. Длинную случайную фразу обычно легче запомнить, чем набор случайных знаков.</p>
+          </article>
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">🗝️ </div>
-        <h3>Используй менеджер паролей</h3>
-        <p>Менеджер поможет создавать и безопасно хранить уникальные сложные пароли.</p>
-      </article>
-    </div>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3>Не используй очевидное</h3>
+            <p>Избегай имени, даты рождения, названия питомца и простых последовательностей вроде 123456 или qwerty.</p>
+          </article>
 
-    <div class="alert" style="margin-top: 20px;">
-      <strong>Не отправляй пароль в сообщениях и никому не сообщай коды подтверждения.</strong>
-      <p>Для важных аккаунтов включи двухфакторную аутентификацию.</p>
-    </div>
-  </div>
-</section>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔁</div>
+            <h3>Не повторяй пароли</h3>
+            <p>Создавай отдельный пароль для каждого аккаунта. Так утечка на одном сайте не откроет доступ к другим.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🗝️</div>
+            <h3>Попробуй менеджер паролей</h3>
+            <p>Менеджер паролей может создавать уникальные пароли и хранить их в защищённом хранилище.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="пример">
+      <div class="container">
+        <h2>Пример парольной фразы</h2>
+        <p class="intro">Несколько случайных слов могут получиться длинными и запоминающимися.</p>
+
+        <div class="example">
+          <strong>Пример формата:</strong>
+          <p>«Туман-Лампа-Река-Лист» — только образец. Не используй этот пример как настоящий пароль.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="защита">
+      <div class="container">
+        <h2>Защити аккаунт дополнительно</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">📲</div>
+            <h3>Включи двухфакторную аутентификацию</h3>
+            <p>Она добавляет ещё один шаг проверки при входе, помимо пароля.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🤐</div>
+            <h3>Не делись паролем</h3>
+            <p>Не отправляй его в сообщениях и не сообщай коды подтверждения другим людям.</p>
+          </article>
+        </div>
+
+        <div class="warning">
+          Если сайт сообщает об утечке данных, смени пароль на нём и на любых других сервисах, где случайно использовался тот же пароль.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Учебный сайт о безопасности в интернете</div>
+  </footer>
+</body>
+</html>
