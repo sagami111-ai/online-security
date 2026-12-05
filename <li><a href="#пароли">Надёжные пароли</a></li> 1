@@ -3,111 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Простые советы о создании и защите надёжных паролей.">
-  <title>Надёжные пароли — безопасность в интернете</title>
+  <meta name="description" content="Советы по созданию и защите надёжных паролей.">
+  <title>Надёжные пароли — Киберщит</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b1020;
-      --panel: #141c31;
-      --text: #f2f5ff;
-      --muted: #b6c0d8;
-      --accent: #72e3c0;
-      --line: #28344f;
-    }
-
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       line-height: 1.6;
+      color: #f2f5ff;
+      background: #0b1020;
     }
 
-    a { color: inherit; }
-
     .container {
-      width: min(1060px, calc(100% - 32px));
+      width: min(100% - 32px, 1000px);
       margin: 0 auto;
     }
 
-    header {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    header, footer { border-color: #28344f; }
+
+    header { border-bottom: 1px solid #28344f; }
 
     nav {
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .logo {
-      color: var(--accent);
-      font-weight: 700;
+      color: #72e3c0;
+      font-size: 1.2rem;
+      font-weight: bold;
       text-decoration: none;
-      font-size: 1.15rem;
     }
 
     nav ul {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    nav a:not(.logo) {
-      color: var(--muted);
+    nav ul a {
+      color: #b6c0d8;
       text-decoration: none;
     }
 
-    nav a:hover { color: var(--accent); }
+    nav ul a:hover { color: #72e3c0; }
 
     .hero {
-      padding: 76px 0 58px;
+      padding: 64px 0 48px;
       text-align: center;
     }
 
     .tag {
-      color: var(--accent);
-      font-weight: 700;
+      color: #72e3c0;
+      font-size: .85rem;
+      font-weight: bold;
       letter-spacing: .08em;
       text-transform: uppercase;
-      font-size: .8rem;
     }
 
     h1 {
-      max-width: 800px;
-      margin: 14px auto;
-      font-size: clamp(2.2rem, 6vw, 4.3rem);
-      line-height: 1.1;
+      margin: 12px 0;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      line-height: 1.15;
     }
+
+    .hero p, .intro, .card p { color: #b6c0d8; }
 
     .hero p {
       max-width: 650px;
-      margin: 18px auto 0;
-      color: var(--muted);
+      margin: 0 auto;
       font-size: 1.1rem;
     }
 
-    section { padding: 48px 0; }
+    section { padding: 36px 0; }
 
     h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
     }
 
-    .intro {
-      max-width: 680px;
-      margin-bottom: 26px;
-      color: var(--muted);
-    }
+    .intro { margin: 0 0 22px; }
 
     .grid {
       display: grid;
@@ -116,50 +100,45 @@
     }
 
     .card {
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--panel);
+      padding: 20px;
+      background: #141c31;
+      border: 1px solid #28344f;
+      border-radius: 14px;
     }
 
     .icon { font-size: 1.8rem; }
 
-    .card h3 { margin: 10px 0 8px; }
+    .card h3 { margin: 8px 0; }
 
-    .card p, .muted { color: var(--muted); }
-
-    .example {
-      margin-top: 24px;
-      padding: 22px;
-      border: 1px solid #356a60;
-      border-radius: 16px;
-      background: #10251f;
+    .example, .warning {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
     }
 
-    .example strong { color: var(--accent); }
+    .example {
+      background: #10251f;
+      border: 1px solid #356a60;
+    }
 
-    .example p { margin-bottom: 0; }
+    .example strong { color: #72e3c0; }
 
     .warning {
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-left: 4px solid #f5c96a;
-      border-radius: 8px;
       background: #282315;
+      border-left: 4px solid #f5c96a;
     }
 
     footer {
-      margin-top: 30px;
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
+      margin-top: 24px;
+      padding: 22px 0;
+      border-top: 1px solid #28344f;
+      color: #b6c0d8;
       text-align: center;
     }
 
-    @media (max-width: 600px) {
-      nav { align-items: flex-start; }
-      nav ul { gap: 12px; }
-      .hero { padding-top: 54px; }
+    @media (max-width: 560px) {
+      nav { padding: 14px 0; }
+      .hero { padding-top: 44px; }
     }
   </style>
 </head>
@@ -171,7 +150,7 @@
         <ul>
           <li><a href="#советы">Советы</a></li>
           <li><a href="#пример">Пример</a></li>
-          <li><a href="#защита">Дополнительная защита</a></li>
+          <li><a href="#защита">Защита аккаунта</a></li>
         </ul>
       </nav>
     </div>
@@ -182,10 +161,22 @@
       <div class="container">
         <div class="tag">Безопасность в интернете</div>
         <h1>Создавай надёжные пароли</h1>
-        <p>Длинный и уникальный пароль помогает защитить аккаунты и личные данные от посторонних.</p>
+        <p>Длинный уникальный пароль помогает защитить аккаунты и личные данные.</p>
       </div>
     </section>
 
     <section id="советы">
       <div class="container">
         <h2>Как придумать хороший пароль</h2>
+        <p class="intro">Пароль должен быть трудным для угадывания и не повторяться на других сайтах.</p>
+
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">📏</div>
+            <h3>Сделай его длинным</h3>
+            <p>Используй не менее 12 символов. Длинную парольную фразу обычно проще запомнить.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3>Избегай очевидного</h3>
